@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dove Inc. — Domestic Violence Dashboard (Mock)</title>
+<link rel="stylesheet" href="../../css/main.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>main{max-width:1100px;margin:40px auto;padding:0 20px}.panel{background:#111827;border:1px solid #24304d;border-radius:16px;padding:16px;margin:12px 0}</style>
+</head>
+<body>
+<div class="container" style="padding:22px 0"><a href="../../index.html" class="btn">← Back</a></div>
+<main>
+  <h2 class="section">Dove Inc. — <span class="pink">Domestic Violence</span> Statistics (Mock, 2022)</h2>
+  <div class="panel"><canvas id="cases"></canvas></div>
+  <div class="panel">
+    <h3 style="margin-top:0">Illinois Risk Map</h3>
+    <svg viewBox="0 0 500 300" style="width:100%;height:auto;display:block;background:#0f1624;border-radius:12px;padding:10px">
+      <!-- simple stylized IL outline -->
+      <polygon points="280,10 320,60 310,120 330,160 320,210 300,260 260,280 240,260 250,220 240,180 250,120 240,80 260,40" fill="#151c2b" stroke="#2b3552" stroke-width="3"/>
+      <!-- cities -->
+      <circle cx="300" cy="80" r="10" fill="#ff3d6e"/><text x="315" y="85" fill="#ecf0ff" font-size="12">Chicago (High)</text>
+      <circle cx="260" cy="170" r="8" fill="#ff9bd0"/><text x="275" y="175" fill="#ecf0ff" font-size="12">Peoria (Medium)</text>
+      <circle cx="270" cy="230" r="6" fill="#42db98"/><text x="285" y="235" fill="#ecf0ff" font-size="12">Springfield (Lower)</text>
+    </svg>
+  </div>
+  <div class="panel"><h3>Notes</h3>
+    <p>Reported vs unreported estimates suggest concentrated risk in Chicago metro; prevention programs correlated with higher report rates.</p>
+  </div>
+</main>
+<script>
+new Chart(document.getElementById('cases'),{
+  type:'bar',data:{labels:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+    datasets:[
+      {label:"Reported",data:[12,14,16,18,17,19,22,24,23,21,20,18],backgroundColor:"rgba(89,169,255,.8)"},
+      {label:"Unreported (est.)",data:[20,18,17,16,15,15,14,14,13,13,12,12],backgroundColor:"rgba(255,99,132,.5)"},
+      {label:"% of cases",data:[40,42,44,46,48,50,52,51,49,47,45,44],type:"line",borderColor:"#7a5cff",yAxisID:"y1"}
+    ]},
+  options:{plugins:{legend:{labels:{color:'#ecf0ff'}}},
+    scales:{x:{ticks:{color:'#aeb7d9'}},y:{ticks:{color:'#aeb7d9'}},y1:{position:'right',grid:{drawOnChartArea:false},ticks:{color:'#aeb7d9'}}}}
+});
+</script>
+</body></html>

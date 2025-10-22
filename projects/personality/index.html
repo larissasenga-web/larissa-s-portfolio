@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Personality Test</title>
+<link rel="stylesheet" href="../../css/main.css">
+<style>main{max-width:860px;margin:60px auto;padding:0 20px}.q{margin:14px 0;padding:16px;background:#111827;border:1px solid #24304d;border-radius:14px}</style>
+</head>
+<body>
+<div class="container" style="padding:22px 0"><a href="../../index.html" class="btn">← Back</a></div>
+<main>
+  <h2 class="section">Personality <span class="pink">Test</span></h2>
+  <form id="form" class="card" onsubmit="calc(event)">
+    <div id="qs"></div>
+    <div style="text-align:center;margin-top:10px"><button class="btn" type="submit">See Result</button></div>
+  </form>
+  <div id="result" class="card" style="display:none;margin-top:18px"></div>
+</main>
+<script>
+const QUESTIONS = [
+ "I enjoy solving data problems.",
+ "I prefer visual design and polishing UI.",
+ "I like planning and organizing tasks.",
+ "I feel energized collaborating with people.",
+ "I pay attention to small details.",
+ "I love learning new tools and technologies.",
+ "I stay calm under pressure.",
+ "I often take the lead in group work.",
+ "I prefer structured routines.",
+ "I enjoy experimenting and prototyping."
+];
+const qs = document.getElementById('qs');
+QUESTIONS.forEach((t,i)=>{
+  const d=document.createElement('div'); d.className='q';
+  d.innerHTML = `<label><b>Q${i+1}.</b> ${t}</label><br>
+    <small class='muted'>1 (Strongly disagree) → 5 (Strongly agree)</small><br>
+    <input type="range" min="1" max="5" value="3" name="q${i}" oninput="this.nextElementSibling.textContent=this.value">
+    <span class="muted">3</span>`;
+  qs.appendChild(d);
+});
+function calc(e){
+  e.preventDefault();
+  let sum=0;
+  for(let i=0;i<10;i++){ sum += +new FormData(form).get('q'+i); }
+  const a = sum/10;
+  let type = a>4 ? "Strategic Leader" : a>3 ? "Data‑Driven Builder" : a>2 ? "Collaborative Designer" : "Calm Analyst";
+  const res = document.getElementById('result');
+  res.style.display='block';
+  res.innerHTML = `<div class='body'><h3>Your profile: ${type}</h3>
+  <p class='muted'>Average score: ${a.toFixed(1)} / 5</p>
+  <p>Summary: You balance structure with creativity, enjoy learning, and collaborate well. This suggests strong potential in data‑product roles.</p></div>`;
+}
+</script>
+</body></html>

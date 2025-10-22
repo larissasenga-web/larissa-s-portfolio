@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tropical Bliss — Fresh Tropical Fruits</title>
+  <meta name="description" content="Tropical Bliss — a vibrant, interactive landing page for tropical fruits with animated visuals, nutrition popups, and a responsive gallery."/>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css"/>
+
+  <!-- GSAP (Animations) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <!-- App Script -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="logo">🍍</span>
+        <span class="brand-text">Tropical <b>Bliss</b></span>
+      </div>
+      <nav class="links">
+        <a href="#featured">Fruits</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="cta">Shop Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-gradient"></div>
+    <div class="hero-content">
+      <h1><span class="thin">Taste</span> the Sun</h1>
+      <p>Fresh, juicy tropical fruits delivered with love. Explore flavors from mango-sweet to passionfruit-tart — all in one vibrant basket.</p>
+      <div class="hero-actions">
+        <a href="#featured" class="btn primary">Explore Fruits</a>
+        <a href="#about" class="btn ghost">Why Tropical Bliss?</a>
+      </div>
+    </div>
+
+    <!-- Floating fruit icons -->
+    <div class="floaters">
+      <div class="floater">🥭</div>
+      <div class="floater">🥥</div>
+      <div class="floater">🍌</div>
+      <div class="floater">🍉</div>
+      <div class="floater">🍈</div>
+      <div class="floater">🍊</div>
+    </div>
+  </section>
+
+  <section id="featured" class="section">
+    <div class="section-head">
+      <h2>Featured Fruits</h2>
+      <p>Hover a card and click “Nutrition” for quick facts. Smooth animations, responsive layout.</p>
+    </div>
+
+    <div class="card-grid">
+      <!-- Mango -->
+      <article class="card" data-fruit="Mango" data-nutrition='{"Calories": "60/100g", "Vitamin C": "36.4 mg", "Fiber": "1.6 g", "Note": "Rich in antioxidants"}'>
+        <div class="card-emoji">🥭</div>
+        <h3>Mango</h3>
+        <p>Golden sweetness and silky texture — the queen of tropical fruits.</p>
+        <div class="tag-list">
+          <span class="tag">Fresh</span><span class="tag">Juicy</span><span class="tag">Sweet</span>
+        </div>
+        <div class="card-actions">
+          <button class="btn tiny ghost open-nutrition">Nutrition</button>
+          <button class="btn tiny">Add to Basket</button>
+        </div>
+      </article>
+
+      <!-- Pineapple -->
+      <article class="card" data-fruit="Pineapple" data-nutrition='{"Calories": "50/100g", "Vitamin C": "47.8 mg", "Bromelain": "Yes", "Note": "Bright, tangy-sweet"}'>
+        <div class="card-emoji">🍍</div>
+        <h3>Pineapple</h3>
+        <p>Sweet-tart zing with a tropical perfume — perfect for grills & salsas.</p>
+        <div class="tag-list">
+          <span class="tag">Tangy</span><span class="tag">Vibrant</span><span class="tag">Fiber</span>
+        </div>
+        <div class="card-actions">
+          <button class="btn tiny ghost open-nutrition">Nutrition</button>
+          <button class="btn tiny">Add to Basket</button>
+        </div>
+      </article>
+
+      <!-- Coconut -->
+      <article class="card" data-fruit="Coconut" data-nutrition='{"Calories": "354/100g (meat)", "Manganese": "1.5 mg", "Fat": "33 g", "Note": "Creamy & satisfying"}'>
+        <div class="card-emoji">🥥</div>
+        <h3>Coconut</h3>
+        <p>Creamy flesh & refreshing water — tropical hydration plus healthy fats.</p>
+        <div class="tag-list">
+          <span class="tag">Creamy</span><span class="tag">Hydrating</span><span class="tag">Satiating</span>
+        </div>
+        <div class="card-actions">
+          <button class="btn tiny ghost open-nutrition">Nutrition</button>
+          <button class="btn tiny">Add to Basket</button>
+        </div>
+      </article>
+
+      <!-- Passionfruit -->
+      <article class="card" data-fruit="Passionfruit" data-nutrition='{"Calories": "97/100g", "Vitamin C": "30 mg", "Fiber": "10.4 g", "Note": "Fragrant & tangy"}'>
+        <div class="card-emoji">🍈</div>
+        <h3>Passionfruit</h3>
+        <p>Perfumed, tangy pulp with edible seeds — tiny but flavor-packed.</p>
+        <div class="tag-list">
+          <span class="tag">Aromatic</span><span class="tag">Tangy</span><span class="tag">High Fiber</span>
+        </div>
+        <div class="card-actions">
+          <button class="btn tiny ghost open-nutrition">Nutrition</button>
+          <button class="btn tiny">Add to Basket</button>
+        </div>
+      </article>
+
+      <!-- Banana -->
+      <article class="card" data-fruit="Banana" data-nutrition='{"Calories": "89/100g", "Potassium": "358 mg", "Vitamin B6": "0.4 mg", "Note": "Smooth energy"}'>
+        <div class="card-emoji">🍌</div>
+        <h3>Banana</h3>
+        <p>Portable energy bar, naturally sweet — a smoothie staple.</p>
+        <div class="tag-list">
+          <span class="tag">Potassium</span><span class="tag">Energy</span><span class="tag">Smooth</span>
+        </div>
+        <div class="card-actions">
+          <button class="btn tiny ghost open-nutrition">Nutrition</button>
+          <button class="btn tiny">Add to Basket</button>
+        </div>
+      </article>
+
+      <!-- Watermelon -->
+      <article class="card" data-fruit="Watermelon" data-nutrition='{"Calories": "30/100g", "Hydration": "High", "Lycopene": "Yes", "Note": "Summer classic"}'>
+        <div class="card-emoji">🍉</div>
+        <h3>Watermelon</h3>
+        <p>Cool, hydrating, and crisp — the taste of endless summer.</p>
+        <div class="tag-list">
+          <span class="tag">Hydrating</span><span class="tag">Refreshing</span><span class="tag">Light</span>
+        </div>
+        <div class="card-actions">
+          <button class="btn tiny ghost open-nutrition">Nutrition</button>
+          <button class="btn tiny">Add to Basket</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="gallery" class="section gallery">
+    <div class="section-head">
+      <h2>Sunset Gallery</h2>
+      <p>Smooth-scrolling, swipe-friendly strip. Tap a card for details.</p>
+    </div>
+    <div class="h-scroll">
+      <div class="gcard">🥭 Mango Mist</div>
+      <div class="gcard">🍍 Pineapple Glow</div>
+      <div class="gcard">🥥 Coconut Dream</div>
+      <div class="gcard">🍉 Watermelon Wave</div>
+      <div class="gcard">🍌 Banana Breeze</div>
+      <div class="gcard">🍈 Passion Pop</div>
+    </div>
+  </section>
+
+  <section id="about" class="section about">
+    <div class="section-head">
+      <h2>Why Tropical Bliss?</h2>
+      <p>Modern UI, buttery-smooth animations, and nutrition popups — all coded with HTML, CSS, JavaScript, and GSAP.</p>
+    </div>
+    <ul class="benefits">
+      <li>⚡ Lightweight & fast: no frameworks required.</li>
+      <li>📱 Fully responsive: grid adapts from 1 → 3 columns.</li>
+      <li>🎨 Accessible colors & clear typography.</li>
+      <li>🧪 Modular JS with data attributes for nutrition facts.</li>
+    </ul>
+  </section>
+
+  <section id="contact" class="section cta-section">
+    <div class="cta-box">
+      <h3>Bring Sunshine to Your Cart</h3>
+      <p>Pre-order a mixed tropical box today — harvested fresh, shipped chilled.</p>
+      <form class="cta-form" onsubmit="event.preventDefault(); alert('Thanks! We will reach out soon 🌞');">
+        <input type="email" placeholder="Enter your email" required>
+        <button class="btn primary">Get Offer</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Tropical Bliss • Crafted with HTML • CSS • JS • GSAP</p>
+  </footer>
+
+  <!-- Nutrition Modal -->
+  <div class="modal hidden" id="nutritionModal" aria-hidden="true" role="dialog">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card" role="document" aria-live="polite">
+      <button class="modal-close" aria-label="Close nutrition dialog">✕</button>
+      <h3 class="modal-title">Nutrition Facts</h3>
+      <div class="modal-body">
+        <!-- Injected by JS -->
+      </div>
+      <div class="modal-actions">
+        <button class="btn ghost modal-close">Close</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

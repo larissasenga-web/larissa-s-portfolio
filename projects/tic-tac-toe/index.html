@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tic‑Tac‑Toe</title>
+<link rel="stylesheet" href="../../css/main.css">
+<style>
+.board{display:grid;grid-template-columns:repeat(3,120px);gap:10px;justify-content:center;margin:30px 0}
+.cell{width:120px;height:120px;background:#111827;border:1px solid #24304d;border-radius:12px;font-size:64px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="container" style="padding:22px 0"><a href="../../index.html" class="btn">← Back</a></div>
+<div class="container">
+  <h2 class="section">Play <span class="pink">Tic‑Tac‑Toe</span></h2>
+  <div class="card"><div class="body" style="text-align:center">
+    <div id="status" class="lead">Your turn: X</div>
+    <div class="board" id="board"></div>
+    <button class="btn" onclick="reset()">Reset</button>
+  </div></div>
+</div>
+<script>
+let turn='X', cells=Array(9).fill('');
+const b=document.getElementById('board'); 
+for(let i=0;i<9;i++){ const c=document.createElement('div'); c.className='cell'; c.onclick=()=>play(i,c); b.appendChild(c); }
+function play(i,c){
+  if(cells[i]||winner())return;
+  cells[i]=turn; c.textContent=turn;
+  if(winner()){ document.getElementById('status').textContent=turn+' wins!'; return; }
+  if(cells.every(v=>v)){ document.getElementById('status').textContent='Draw'; return; }
+  turn = turn==='X'?'O':'X'; document.getElementById('status').textContent='Your turn: '+turn;
+}
+function winner(){
+  const w=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  return w.some(([a,b,c])=>cells[a]&&cells[a]===cells[b]&&cells[a]===cells[c]);
+}
+function reset(){ cells=Array(9).fill(''); [...b.children].forEach(c=>c.textContent=''); turn='X'; document.getElementById('status').textContent='Your turn: X';}
+</script>
+</body></html>

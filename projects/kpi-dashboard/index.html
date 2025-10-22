@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KPI Dashboard — Bank of Africa</title>
+<link rel="stylesheet" href="../../css/main.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>main{max-width:1080px;margin:40px auto;padding:0 20px}.panel{background:#111827;border:1px solid #24304d;border-radius:16px;padding:16px;margin:12px 0}</style>
+</head>
+<body>
+<div class="container" style="padding:22px 0"><a href="../../index.html" class="btn">← Back</a></div>
+<main>
+  <h2 class="section">Bank of Africa — <span class="pink">KPI Dashboard</span></h2>
+  <div class="panel"><canvas id="rev"></canvas></div>
+  <div class="panel"><canvas id="cards"></canvas></div>
+  <div class="panel"><h3>Insights</h3>
+    <p>Gold and Premium cards drive 62% of revenue; retention trending upward since May. Green cards have lowest churn.</p>
+  </div>
+</main>
+<script>
+const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+new Chart(document.getElementById('rev'),{
+  type:'line',data:{labels:months,datasets:[{label:'Retention %',data:[85,86,88,87,92,89,93,95,97,99,100,100],tension:.35,borderColor:'#7a5cff',backgroundColor:'rgba(122,92,255,.15)',fill:true}]},
+  options:{plugins:{legend:{labels:{color:'#ecf0ff'}}},scales:{x:{ticks:{color:'#aeb7d9'}},y:{ticks:{color:'#aeb7d9'}}}}
+});
+new Chart(document.getElementById('cards'),{
+  type:'bar',data:{labels:["Blue","Green","Gold","Premium"],datasets:[
+    {label:'Active Cards (k)',data:[18,22,35,28],backgroundColor:['#59a9ff','#37d99e','#ffc94d','#ff73b4']},
+    {label:'Monthly Revenue ($k)',data:[120,150,380,420],type:'line',yAxisID:'y1',borderColor:'#ff73b4'}
+  ]},
+  options:{plugins:{legend:{labels:{color:'#ecf0ff'}}},scales:{x:{ticks:{color:'#aeb7d9'}},y:{ticks:{color:'#aeb7d9'}},y1:{position:'right',grid:{drawOnChartArea:false},ticks:{color:'#aeb7d9'}}}}
+});
+</script>
+</body></html>
